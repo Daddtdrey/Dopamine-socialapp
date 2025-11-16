@@ -112,17 +112,18 @@ export default function Page() {
 
   // This is our main function to call the API
   async function handleCheckIn(habit: string) {
-    // --- NEW CHECKS ---
+    // --- FINAL CHECKS ---
     if (!isConnected || !address) {
       alert("Please connect your wallet first!");
       return;
     }
+    // We now require a REAL Farcaster user to be loaded
     if (!fcUser) {
       // This is our test environment "hack"
       console.log("No Farcaster user found. Using fake FID 123 for testing.");
       // We'll allow the check-in to proceed with the fake FID
     }
-    // --- END NEW CHECKS ---
+    // --- END FINAL CHECKS ---
 
     setIsCheckingIn(true);
     setApiMessage('');
@@ -203,9 +204,9 @@ export default function Page() {
             <span className="text-lg">🏋️ Gym</span>
             <button
               onClick={() => handleCheckIn('gym')}
-              // --- UPDATED DISABLED LOGIC ---
-              // We'll allow clicking even if fcUser is null (for testing)
-              disabled={isCheckingIn || isMinting}
+              // --- NEW DISABLED LOGIC ---
+              // Button is disabled until the Farcaster user loads
+              disabled={!fcUser || isCheckingIn || isMinting}
               className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded disabled:opacity-50"
             >
               {isCheckingIn ? "Checking..." : (isMinting ? "Minting..." : "Check In")}
@@ -215,8 +216,8 @@ export default function Page() {
             <span className="text-lg">📚 Study</span>
             <button
               onClick={() => handleCheckIn('study')}
-              // --- UPDATED DISABLED LOGIC ---
-              disabled={isCheckingIn || isMinting}
+              // --- NEW DISABLED LOGIC ---
+              disabled={!fcUser || isCheckingIn || isMinting}
               className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded disabled:opacity-50"
             >
               {isCheckingIn ? "Checking..." : (isMinting ? "Minting..." : "Check In")}
